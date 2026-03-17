@@ -50,6 +50,11 @@
         /// <returns> Collection of top-level entities which were affected by the push. </returns>
         public IEnumerable<FirebaseObject<T>> PushData(string path, string data, bool removeEmptyEntries = true)
         {
+            return this.PushData(path, data, FirebaseServerEventType.Put, removeEmptyEntries);
+        }
+
+        internal IEnumerable<FirebaseObject<T>> PushData(string path, string data, FirebaseServerEventType serverEvent, bool removeEmptyEntries = true)
+        {
             object obj = this.dictionary;
             Action<object> primitiveObjSetter = null;
             Action objDeleter = null;
@@ -90,6 +95,7 @@
                     objDeleter = () => property.SetValue(objParent, null);
                     primitiveObjSetter = (d) => property.SetValue(objParent, d);
                     obj = property.GetValue(obj);
+
                     if (obj == null)
                     {
                         obj = this.CreateInstance(property.PropertyType);
@@ -118,6 +124,12 @@
                 var valueType = obj.GetType().GenericTypeArguments[1];
                 var objectCollection = data.GetObjectCollection(valueType);
 
+                // PUT replaces the target dictionary contents; PATCH merges into it.
+                if (serverEvent == FirebaseServerEventType.Put)
+                {
+                    dictionary.Clear();
+                }
+
                 foreach (var item in objectCollection)
                 {
                     dictionary[item.Key] = item.Object;
@@ -144,16 +156,33 @@
                 var valueType = obj.GetType();
 
                 // firebase sends strings without double quotes
-                var targetObject = valueType == typeof(string) ? data.ToString() : JsonConvert.DeserializeObject(data, valueType);
+                var targetObject = valueType == typeof(string)
+                    ? data.ToString()
+                    : JsonConvert.DeserializeObject(data, valueType);
 
-                if ((valueType.GetTypeInfo().IsPrimitive || valueType == typeof(string) || typeof(IEnumerable).IsAssignableFrom(valueType)) && primitiveObjSetter != null)
+                if (serverEvent == FirebaseServerEventType.Put)
                 {
-                    // handle primitive (value) types separately
-                    primitiveObjSetter(targetObject);
+                    // PUT replaces the object/property at the target path.
+                    if (primitiveObjSetter != null)
+                    {
+                        primitiveObjSetter(targetObject);
+                    }
+                    else
+                    {
+                        JsonConvert.PopulateObject(data, obj, this.serializerSettings);
+                    }
                 }
                 else
                 {
-                    JsonConvert.PopulateObject(data, obj, this.serializerSettings);
+                    // PATCH merges into the existing object.
+                    if ((valueType.GetTypeInfo().IsPrimitive || valueType == typeof(string) || typeof(IEnumerable).IsAssignableFrom(valueType)) && primitiveObjSetter != null)
+                    {
+                        primitiveObjSetter(targetObject);
+                    }
+                    else
+                    {
+                        JsonConvert.PopulateObject(data, obj, this.serializerSettings);
+                    }
                 }
 
                 // Triggers an upsert if dictionary is an OfflineDatabase.
@@ -162,7 +191,6 @@
                 yield return new FirebaseObject<T>(pathElements[0], this.dictionary[pathElements[0]]);
             }
         }
-
         public bool Contains(string key)
         {
             return this.dictionary.Keys.Contains(key);

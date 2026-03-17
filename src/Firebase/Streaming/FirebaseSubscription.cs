@@ -205,7 +205,7 @@
 
                     var eventType = string.IsNullOrWhiteSpace(data) ? FirebaseEventType.Delete : FirebaseEventType.InsertOrUpdate;
 
-                    var items = this.cache.PushData(this.elementRoot + path, data);
+                    var items = this.cache.PushData(this.elementRoot + path, data, serverEvent);
 
                     foreach (var i in items.ToList())
                     {
