@@ -1,4 +1,4 @@
-namespace Firebase.Database.Streaming
+﻿namespace Firebase.TobyFix.Database.Streaming
 {
     internal enum FirebaseServerEventType
     {
@@ -13,3 +13,4 @@ namespace Firebase.Database.Streaming
         AuthRevoked
     }
 }
+

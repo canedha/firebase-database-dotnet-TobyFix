@@ -1,4 +1,4 @@
-﻿namespace Firebase.Database.Offline
+﻿namespace Firebase.TobyFix.Database.Offline
 {
     /// <summary>
     /// Specifies the strategy for initial pull of server data.
@@ -21,3 +21,4 @@
         Everything,
     }
 }
+

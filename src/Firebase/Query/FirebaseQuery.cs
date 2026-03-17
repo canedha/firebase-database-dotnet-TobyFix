@@ -1,4 +1,4 @@
-namespace Firebase.Database.Query
+﻿namespace Firebase.TobyFix.Database.Query
 {
     using System;
     using System.Collections.Generic;
@@ -6,9 +6,9 @@ namespace Firebase.Database.Query
     using System.Reactive.Linq;
     using System.Threading.Tasks;
 
-    using Firebase.Database.Http;
-    using Firebase.Database.Offline;
-    using Firebase.Database.Streaming;
+    using Firebase.TobyFix.Database.Http;
+    using Firebase.TobyFix.Database.Offline;
+    using Firebase.TobyFix.Database.Streaming;
 
     using Newtonsoft.Json;
     using System.Net;
@@ -361,3 +361,4 @@ namespace Firebase.Database.Query
         }
     }
 }
+

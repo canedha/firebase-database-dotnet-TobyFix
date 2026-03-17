@@ -1,9 +1,10 @@
 ﻿using System;
 
-namespace Firebase
+namespace Firebase.TobyFix
 {
     public interface IHttpClientFactory
     {
         IHttpClientProxy GetHttpClient(TimeSpan? timeout);
     }
 }
+

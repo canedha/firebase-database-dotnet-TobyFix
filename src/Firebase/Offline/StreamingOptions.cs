@@ -1,4 +1,4 @@
-﻿namespace Firebase.Database.Offline
+﻿namespace Firebase.TobyFix.Database.Offline
 {
     public enum StreamingOptions
     {
@@ -19,3 +19,4 @@
         Everything
     }
 }
+

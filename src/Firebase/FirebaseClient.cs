@@ -1,15 +1,15 @@
-using System.Net.Http;
+﻿using System.Net.Http;
 
-[assembly: System.Runtime.CompilerServices.InternalsVisibleTo("Firebase.Database.Tests")]
+[assembly: System.Runtime.CompilerServices.InternalsVisibleTo("Firebase.TobyFix.Database.Tests")]
 
-namespace Firebase.Database
+namespace Firebase.TobyFix.Database
 {
     using System;
     using System.Collections.Generic;
     using System.Threading.Tasks;
 
-    using Firebase.Database.Offline;
-    using Firebase.Database.Query;
+    using Firebase.TobyFix.Database.Offline;
+    using Firebase.TobyFix.Database.Query;
 
     /// <summary>
     /// Firebase client which acts as an entry point to the online database.
@@ -55,3 +55,4 @@ namespace Firebase.Database
         }
     }
 }
+

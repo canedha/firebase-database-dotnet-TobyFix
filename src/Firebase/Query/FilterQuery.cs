@@ -1,4 +1,4 @@
-namespace Firebase.Database.Query 
+﻿namespace Firebase.TobyFix.Database.Query 
 {
     using System;
     using System.Globalization;
@@ -97,3 +97,4 @@ namespace Firebase.Database.Query
         }
     }
 }
+

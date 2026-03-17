@@ -1,4 +1,4 @@
-namespace Firebase.Database
+﻿namespace Firebase.TobyFix.Database
 {
     /// <summary>
     /// Holds the object of type <typeparamref name="T" /> along with its key. 
@@ -29,3 +29,4 @@ namespace Firebase.Database
         }
     }
 }
+

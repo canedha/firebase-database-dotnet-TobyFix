@@ -1,4 +1,4 @@
-﻿namespace Firebase.Database.Query
+﻿namespace Firebase.TobyFix.Database.Query
 {
     /// <summary>
     /// Appends print=silent to the url.
@@ -16,3 +16,4 @@
         }
     }
 }
+

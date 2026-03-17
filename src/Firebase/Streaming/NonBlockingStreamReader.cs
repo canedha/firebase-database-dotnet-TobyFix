@@ -1,4 +1,4 @@
-﻿namespace Firebase.Database.Streaming
+﻿namespace Firebase.TobyFix.Database.Streaming
 {
     using System.IO;
     using System.Text;
@@ -58,3 +58,4 @@
         }
     }
 }
+

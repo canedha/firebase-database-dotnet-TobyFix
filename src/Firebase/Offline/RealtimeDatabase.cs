@@ -1,4 +1,4 @@
-﻿namespace Firebase.Database.Offline
+﻿namespace Firebase.TobyFix.Database.Offline
 {
     using System;
     using System.Collections.Generic;
@@ -8,9 +8,9 @@
     using System.Threading;
     using System.Threading.Tasks;
 
-    using Firebase.Database.Extensions;
-    using Firebase.Database.Query;
-    using Firebase.Database.Streaming;
+    using Firebase.TobyFix.Database.Extensions;
+    using Firebase.TobyFix.Database.Query;
+    using Firebase.TobyFix.Database.Streaming;
     using System.Reactive.Threading.Tasks;
     using System.Linq.Expressions;
     using Internals;
@@ -474,3 +474,4 @@
 
     }
 }
+

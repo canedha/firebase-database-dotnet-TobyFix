@@ -1,9 +1,9 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Threading.Tasks;
 using Newtonsoft.Json;
 
-namespace Firebase.Database.Query
+namespace Firebase.TobyFix.Database.Query
 {
     /// <summary>
     /// Query extensions providing linq like syntax for firebase server methods.
@@ -249,3 +249,4 @@ namespace Firebase.Database.Query
         }
     }
 }
+

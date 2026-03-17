@@ -1,4 +1,4 @@
-﻿namespace Firebase.Database.Streaming
+﻿namespace Firebase.TobyFix.Database.Streaming
 {
     /// <summary>
     /// Specifies the origin of given <see cref="FirebaseEvent{T}"/>
@@ -36,3 +36,4 @@
         Online = OnlineInitial | OnlinePull | OnlinePush | OnlineStream
     }
 }
+

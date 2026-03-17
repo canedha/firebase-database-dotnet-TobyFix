@@ -1,4 +1,4 @@
-namespace Firebase.Database.Streaming
+﻿namespace Firebase.TobyFix.Database.Streaming
 {
     /// <summary>
     /// The type of event. 
@@ -16,3 +16,4 @@ namespace Firebase.Database.Streaming
         Delete
     }
 }
+

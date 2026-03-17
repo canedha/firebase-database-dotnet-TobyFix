@@ -1,9 +1,9 @@
-﻿namespace Firebase.Database
+﻿namespace Firebase.TobyFix.Database
 {
     using System;
     using System.Collections.ObjectModel;
 
-    using Firebase.Database.Streaming;
+    using Firebase.TobyFix.Database.Streaming;
 
     /// <summary>
     /// Extensions for <see cref="IObservable{T}"/>.
@@ -42,3 +42,4 @@
         }
     }
 }
+

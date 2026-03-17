@@ -1,4 +1,4 @@
-namespace Firebase.Database.Http
+﻿namespace Firebase.TobyFix.Database.Http
 {
     /// <summary>
     /// Represents data returned after a successful POST to firebase server.
@@ -15,3 +15,4 @@ namespace Firebase.Database.Http
         }
     }
 }
+

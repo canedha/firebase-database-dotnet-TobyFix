@@ -1,11 +1,11 @@
-﻿namespace Firebase.Database.Offline
+﻿namespace Firebase.TobyFix.Database.Offline
 {
     using System;
     using System.Collections;
     using System.Collections.Generic;
     using System.Linq.Expressions;
     using System.Reflection;
-    using Firebase.Database.Query;
+    using Firebase.TobyFix.Database.Query;
 
     public static class DatabaseExtensions
     {
@@ -197,3 +197,4 @@
         }
     }
 }
+

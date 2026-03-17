@@ -1,4 +1,4 @@
-namespace Firebase.Database.Streaming
+﻿namespace Firebase.TobyFix.Database.Streaming
 {
     using System;
     using System.Diagnostics;
@@ -8,7 +8,7 @@ namespace Firebase.Database.Streaming
     using System.Threading;
     using System.Threading.Tasks;
 
-    using Firebase.Database.Query;
+    using Firebase.TobyFix.Database.Query;
 
     using Newtonsoft.Json.Linq;
     using System.Net;
@@ -228,3 +228,4 @@ namespace Firebase.Database.Streaming
         }
     }
 }
+

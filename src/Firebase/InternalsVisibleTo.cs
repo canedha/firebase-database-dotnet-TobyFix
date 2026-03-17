@@ -1,3 +1,3 @@
 ﻿using System.Runtime.CompilerServices;
 
-[assembly: InternalsVisibleTo("Firebase.Tests")]
+[assembly: InternalsVisibleTo("FirebaseDatabase.net-TobyFix.Tests")]

@@ -1,7 +1,7 @@
 ﻿using System;
 using System.Net.Http;
 
-namespace Firebase
+namespace Firebase.TobyFix
 {
     internal sealed class TransientHttpClientFactory : IHttpClientFactory
     {
@@ -16,3 +16,4 @@ namespace Firebase
         }
     }
 }
+

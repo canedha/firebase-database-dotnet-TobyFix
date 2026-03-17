@@ -1,4 +1,4 @@
-namespace Firebase.Database.Streaming
+﻿namespace Firebase.TobyFix.Database.Streaming
 {
     using System;
     using System.Collections;
@@ -6,7 +6,7 @@ namespace Firebase.Database.Streaming
     using System.Linq;
     using System.Reflection;
 
-    using Firebase.Database.Http;
+    using Firebase.TobyFix.Database.Http;
 
     using Newtonsoft.Json;
 
@@ -195,3 +195,4 @@ namespace Firebase.Database.Streaming
         #endregion
     }
 }
+

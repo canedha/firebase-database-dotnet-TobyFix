@@ -1,6 +1,6 @@
-﻿namespace Firebase.Database.Offline
+﻿namespace Firebase.TobyFix.Database.Offline
 {
-    using Firebase.Database.Query;
+    using Firebase.TobyFix.Database.Query;
 
     using System.Threading.Tasks;
 
@@ -23,3 +23,4 @@
         }
     }
 }
+

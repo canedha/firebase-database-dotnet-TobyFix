@@ -1,10 +1,10 @@
-﻿namespace Firebase.Database.Query
+﻿namespace Firebase.TobyFix.Database.Query
 {
     using System;
     using System.Collections.Generic;
     using System.Threading.Tasks;
 
-    using Firebase.Database.Streaming;
+    using Firebase.TobyFix.Database.Streaming;
 
     /// <summary>
     /// The FirebaseQuery interface.
@@ -41,3 +41,4 @@
         Task<string> BuildUrlAsync();
     }
 }
+

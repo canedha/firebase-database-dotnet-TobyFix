@@ -1,4 +1,4 @@
-﻿namespace Firebase.Database.Offline
+﻿namespace Firebase.TobyFix.Database.Offline
 {
     /// <summary>
     /// Specifies type of sync requested for given data.
@@ -26,3 +26,4 @@
         Patch
     }
 }
+

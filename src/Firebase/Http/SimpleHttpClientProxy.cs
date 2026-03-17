@@ -1,6 +1,6 @@
 ﻿using System.Net.Http;
 
-namespace Firebase
+namespace Firebase.TobyFix
 {
     internal sealed class SimpleHttpClientProxy : IHttpClientProxy
     {
@@ -22,3 +22,4 @@ namespace Firebase
         }
     }
 }
+

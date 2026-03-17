@@ -1,4 +1,4 @@
-namespace Firebase.Database.Streaming
+﻿namespace Firebase.TobyFix.Database.Streaming
 {
     /// <summary>
     /// Firebase event which hold <see cref="EventType"/> and the object affected by the event.
@@ -39,3 +39,4 @@ namespace Firebase.Database.Streaming
         public static FirebaseEvent<T> Empty(FirebaseEventSource source) => new FirebaseEvent<T>(string.Empty, default(T), FirebaseEventType.InsertOrUpdate, source);
     }
 }
+
