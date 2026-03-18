@@ -32,6 +32,18 @@ namespace Firebase.TobyFix.Database.Query
         }
 
         /// <summary>
+        /// Appends a Firebase REST server-side read timeout to the query.
+        /// Valid formats are expressed as ms, s or min.
+        /// </summary>
+        /// <param name="node">The current query node.</param>
+        /// <param name="timeout">Server-side timeout to apply.</param>
+        /// <returns>The <see cref="TimeoutQuery"/>.</returns>
+        public static TimeoutQuery WithServerTimeout(this FirebaseQuery node, TimeSpan timeout)
+        {
+            return new TimeoutQuery(node, () => FormatServerTimeout(timeout), node.Client);
+        }
+
+        /// <summary>
         /// Appends shallow=true to the url parameters. This cannot be used with any other filtering parameters.
         /// See https://firebase.google.com/docs/database/rest/retrieve-data
         /// </summary>
@@ -246,6 +258,32 @@ namespace Firebase.TobyFix.Database.Query
             }
 
             return query.PatchAsync(fanoutObject);
+        }
+
+        private static string FormatServerTimeout(TimeSpan timeout)
+        {
+            if (timeout <= TimeSpan.Zero)
+                throw new ArgumentOutOfRangeException(nameof(timeout), "Server timeout must be greater than zero.");
+
+            var maxTimeout = TimeSpan.FromMinutes(15);
+            if (timeout > maxTimeout)
+                throw new ArgumentOutOfRangeException(nameof(timeout), "Firebase server timeout must not exceed 15 minutes.");
+
+            if (timeout.TotalMilliseconds < 1000)
+            {
+                var ms = Math.Max(1L, (long)Math.Ceiling(timeout.TotalMilliseconds));
+                return $"{ms}ms";
+            }
+
+            var totalSeconds = Math.Max(1L, (long)Math.Ceiling(timeout.TotalSeconds));
+
+            if (totalSeconds % 60 == 0)
+            {
+                var totalMinutes = totalSeconds / 60;
+                return $"{totalMinutes}min";
+            }
+
+            return $"{totalSeconds}s";
         }
     }
 }
