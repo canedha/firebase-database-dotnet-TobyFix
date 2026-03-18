@@ -4,7 +4,7 @@
 		<TargetFramework>netstandard2.0</TargetFramework>
 
 		<PackageId>FirebaseDatabase.net-TobyFix</PackageId>
-		<PackageVersion>5.0.0-tobyfix2</PackageVersion>
+		<PackageVersion>5.0.0-tobyfix3</PackageVersion>
 
 		<AssemblyName>FirebaseDatabase.net.TobyFix</AssemblyName>
 		<RootNamespace>Firebase.TobyFix.Database</RootNamespace>

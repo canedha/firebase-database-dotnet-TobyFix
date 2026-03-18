@@ -265,7 +265,7 @@
 
             try
             {
-                url = await this.BuildUrlAsync().ConfigureAwait(false);
+                url = await this.Silent().BuildUrlAsync().ConfigureAwait(false);
             }
             catch (Exception ex)
             {
